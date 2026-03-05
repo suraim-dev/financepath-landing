@@ -1,27 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #E4F222;
+  --brand-bg: #010518;
+  --brand-bg-secondary: #0a0f2c;
+  --brand-bg-card: #0d1230;
+  --brand-muted: #1a2040;
+  --brand-border: #1e2547;
+  --brand-text-muted: #7882a4;
+  /* Dashboard theme tokens (dark defaults) */
+  --dash-bg: #010518;
+  --dash-bg-secondary: #0a0f2c;
+  --dash-border: rgba(255, 255, 255, 0.05);
+  --dash-text: #ffffff;
+  --dash-text-muted: #7882a4;
+  --dash-muted-bg: #1a2040;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-bg);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+
+/* Override Shadcn border-radius globally */
+[class*="rounded"] {
+  border-radius: 0 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-text-muted);
+}
+
+/* Selection */
+::selection {
+  background: rgba(228, 242, 34, 0.3);
+  color: #fff;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-lime {
+  background: rgba(228, 242, 34, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(228, 242, 34, 0.1);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #E4F222, #b8c91a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lime glow effect */
+.lime-glow {
+  box-shadow: 0 0 30px rgba(228, 242, 34, 0.15), 0 0 60px rgba(228, 242, 34, 0.05);
+}
+
+/* Animated gradient border */
+.border-lime {
+  border: 1px solid rgba(228, 242, 34, 0.3);
+}
+
+/* Hero background glow */
+.hero-glow {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(228, 242, 34, 0.12) 0%, transparent 70%);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(228, 242, 34, 0.08);
+}
+
+/* Blur overlay for locked content */
+.blur-lock {
+  filter: blur(4px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Step progress indicator */
+.step-active {
+  background: #E4F222;
+  color: #010518;
+}
+
+.step-completed {
+  background: rgba(228, 242, 34, 0.2);
+  border: 1px solid rgba(228, 242, 34, 0.4);
+  color: #E4F222;
+}
+
+.step-inactive {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #7882a4;
+}
+
+/* Strict Focus Reset to remove browser default white lines */
+input:focus,
+button:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Smooth transitions */
+a,
+button {
+  transition: all 0.2s ease;
+}
+
+
+/* ── Marquee animation ──────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Golden rotating border light ─────────────────── */
+@keyframes golden-spin {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ── Neon border sweep (spinning conic gradient) ─── */
+@keyframes border-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }
